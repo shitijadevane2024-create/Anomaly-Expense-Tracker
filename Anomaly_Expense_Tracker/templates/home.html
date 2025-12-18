@@ -1,12 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anomaly – Smart Expense Tracker</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 50%, #000 100%);
+      color: #e5e7eb;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 120px 20px 80px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin: 0;
+      background: linear-gradient(to right, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin-top: 16px;
+      font-size: 18px;
+      color: #9ca3af;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-btn {
+      margin-top: 40px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #38bdf8, #0ea5e9);
+      color: #0b1120;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 16px;
+      display: inline-block;
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.7), 0 12px 25px rgba(8,47,73,0.9);
+      transition: 0.2s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .features {
+      margin-top: 80px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding: 0 20px 80px;
+    }
+
+    .feature-card {
+      width: 260px;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(15,23,42,0.7);
+      border: 1px solid rgba(148,163,184,0.3);
+      box-shadow: 0 8px 28px rgba(15,23,42,0.7);
+      text-align: center;
+      animation: fadeUp 1s ease;
+    }
+
+    .feature-card h3 {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Welcome to the Anomaly Expense Tracker</h1>
-    <h1>Track your expenses and identify anomalies</h1>
+
+  <header>
+    <div class="brand-title">Anomaly Expense Tracker</div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="tracker.html">Tracker</a>
+      <a href="#features">Features</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Track Smarter with Anomaly</h1>
+    <p>
+      A beautifully designed expense tracker that helps you understand your spending,
+      detect anomalies, and stay financially aware — effortlessly.
+    </p>
+
+    <a href="{% url 'login' %}" class="cta-btn">Get Started</a>
+  </section>
+
+  <section class="features" id="features">
+    <div class="feature-card">
+      <h3>Real‑time Tracking</h3>
+      <p>Log your expenses instantly with a clean and intuitive interface.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Anomaly Detection</h3>
+      <p>Spot unusual spending patterns using smart statistical analysis.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Local Storage</h3>
+      <p>Your data stays on your device — private, secure, and always accessible.</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Anomaly Labs · Built for smarter financial decisions
+  </footer>
+
 </body>
 </html>

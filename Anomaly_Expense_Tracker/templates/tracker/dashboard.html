@@ -1,0 +1,89 @@
+{%extends "../main.html"%}
+
+{%block body%}
+
+  <!-- OVERVIEW -->
+  <div class="card">
+    <h2 class="section-title">Overview</h2>
+
+    <div style="display:flex; gap:20px; flex-wrap:wrap;">
+      <div class="card" style="flex:1; min-width:240px;">
+        <h3 style="margin:0; font-size:16px; color:#475569;">Total Spend</h3>
+        <p style="
+          margin-top:10px;
+          font-size:26px;
+          font-weight:700;
+          background: linear-gradient(to right, #38bdf8, #a855f7);
+          /* -webkit-background-clip:text; */
+          color:transparent;
+        ">
+          $1,248.50
+        </p>
+      </div>
+
+      <div class="card" style="flex:1; min-width:240px;">
+        <h3 style="margin:0; font-size:16px; color:#475569;">Highest Category</h3>
+        <p style="
+          margin-top:10px;
+          font-size:26px;
+          font-weight:700;
+          background: linear-gradient(to right, #38bdf8, #a855f7);
+          /* -webkit-background-clip:text; */
+          color:transparent;
+        ">
+          Food & Dining
+        </p>
+      </div>
+
+      <div class="card" style="flex:1; min-width:240px;">
+        <h3 style="margin:0; font-size:16px; color:#475569;">Anomalies Detected</h3>
+        <p style="
+          margin-top:10px;
+          font-size:26px;
+          font-weight:700;
+          background: linear-gradient(to right, #38bdf8, #a855f7);
+          /* -webkit-background-clip:text; */
+          color:transparent;
+        ">
+          3
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECENT EXPENSES -->
+  <div class="table-container">
+    <h2 class="section-title">Recent Expenses</h2>
+
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Amount</th>
+      </tr>
+
+      <tr>
+        <td>2025-01-12</td>
+        <td>Food</td>
+        <td>Restaurant Dinner</td>
+        <td>$42.90</td>
+      </tr>
+
+      <tr>
+        <td>2025-01-11</td>
+        <td>Transport</td>
+        <td>Cab Ride</td>
+        <td>$12.50</td>
+      </tr>
+
+      <tr>
+        <td>2025-01-10</td>
+        <td>Shopping</td>
+        <td>Clothing</td>
+        <td>$89.00</td>
+      </tr>
+    </table>
+  </div>
+
+{%endblock%}

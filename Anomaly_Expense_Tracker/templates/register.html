@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .register-box {
+            background: #121212;
+            padding: 32px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+        }
+
+        .register-box h2 {
+            text-align: center;
+            margin-bottom: 22px;
+            color: #c7b8ff;
+            letter-spacing: 1px;
+        }
+
+        .register-box form p {
+            margin-bottom: 15px;
+        }
+
+        .register-box label {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .register-box input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            background: #1e1e1e;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .register-box input:focus {
+            outline: none;
+            border-color: #7f5af0;
+            box-shadow: 0 0 5px #7f5af0;
+        }
+
+        /* 🔕 Hide Django form help/instruction text */
+        .helptext {
+            display: none;
+        }
+
+        ul {
+            display: none;
+        }
+
+        .register-box button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #7f5af0, #5a3df0);
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .register-box button:hover {
+            opacity: 0.9;
+        }
+
+        .register-box a {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #a78bfa;
+            font-size: 14px;
+        }
+
+        .register-box a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-box">
+    <h2>Create Account</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register</button>
+    </form>
+
+    <a href="{% url 'login' %}">Already have an account? Login</a>
+</div>
+
+</body>
+</html>

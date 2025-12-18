@@ -1,0 +1,114 @@
+{% extends "main.html" %}
+
+{% block title %}Expenses{% endblock %}
+
+{% block content %}
+
+<h2 style="
+  font-size:28px;
+  background: linear-gradient(to right, #38bdf8, #a855f7);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+">
+  Expense Tracker
+</h2>
+
+<!-- ================= ADD EXPENSE FORM ================= -->
+<!-- This form submits data to Django backend -->
+<form method="POST" 
+      style="
+        background:#ffffff;
+        padding:25px;
+        border-radius:16px;
+        max-width:600px;
+        box-shadow:10px 0 25px rgba(56,189,248,0.25);
+        margin-bottom:40px;
+      ">
+  {% csrf_token %}
+
+  <!-- Expense Date -->
+  <input type="date" name="date" required
+         style="width:100%;padding:12px;margin-bottom:12px;border-radius:10px;border:1px solid #cbd5f5;">
+
+  <!-- Category -->
+  <select name="category" required
+          style="width:100%;padding:12px;margin-bottom:12px;border-radius:10px;border:1px solid #cbd5f5;">
+    <option value="">Select Category</option>
+    <option value="Food">Food</option>
+    <option value="Transport">Transport</option>
+    <option value="Shopping">Shopping</option>
+    <option value="Bills">Bills</option>
+  </select>
+
+  <!-- Description -->
+  <input type="text" name="description" placeholder="Description" required
+         style="width:100%;padding:12px;margin-bottom:12px;border-radius:10px;border:1px solid #cbd5f5;">
+
+  <!-- Amount -->
+  <input type="number" step="0.01" name="amount" placeholder="Amount" required
+         style="width:100%;padding:12px;margin-bottom:12px;border-radius:10px;border:1px solid #cbd5f5;">
+
+  <!-- Submit -->
+  <button type="submit"
+          style="
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            border:none;
+            cursor:pointer;
+            font-weight:600;
+            color:#fff;
+            background:linear-gradient(to right, #38bdf8, #a855f7);
+          ">
+    Add Expense
+  </button>
+</form>
+
+<!-- ================= EXPENSE TABLE ================= -->
+<div style="
+  background:#ffffff;
+  padding:20px;
+  border-radius:16px;
+  box-shadow:10px 0 25px rgba(56,189,248,0.25);
+">
+  <h3 style="margin-bottom:10px;color:#475569;">Recent Expenses</h3>
+
+  <table style="width:100%;border-collapse:collapse;">
+    <tr>
+      <th style="padding:12px;color:#38bdf8;text-align:left;">Date</th>
+      <th style="padding:12px;color:#38bdf8;text-align:left;">Category</th>
+      <th style="padding:12px;color:#38bdf8;text-align:left;">Description</th>
+      <th style="padding:12px;color:#38bdf8;text-align:left;">Amount</th>
+    </tr>
+
+    <!-- Django loop -->
+    {% for expense in expenses %}
+    <tr>
+      <td style="padding:12px;border-bottom:1px solid #e5e7eb;">{{ expense.date }}</td>
+      <td style="padding:12px;border-bottom:1px solid #e5e7eb;">{{ expense.category }}</td>
+      <td style="padding:12px;border-bottom:1px solid #e5e7eb;">{{ expense.description }}</td>
+      <td style="padding:12px;border-bottom:1px solid #e5e7eb;">₹{{ expense.amount }}</td>
+      <td><a href="{% url 'edit_expense' expense.id %}" style="color:#38bdf8;">Edit</a></td>
+      <td><a href="{% url 'delete_expense' expense.id %}" style="color:#ef4444;margin-left:10px;">Delete</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4" style="padding:12px;color:#64748b;">
+        No expenses added yet
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<!-- ================= OPTIONAL JS ================= -->
+<script>
+  // Future use:
+  // - AJAX submit
+  // - live anomaly highlighting
+  // - form validation
+  console.log("Expenses page loaded");
+</script>
+
+{% endblock %}

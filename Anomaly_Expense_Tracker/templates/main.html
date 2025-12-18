@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{% block title %}Anomaly Dashboard{% endblock %}</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #e8f4ff;
+      color: #1e293b;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    /* LEFT SIDEBAR */
+    .sidebar {
+      width: 230px;
+      height: 100vh;
+      background: rgba(15,23,42,0.95);
+      padding: 30px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      transition: 0.3s;
+    }
+
+    .sidebar:hover {
+      width: 260px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.25s;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      transform: translateX(6px);
+      background: linear-gradient(
+        to right,
+        rgba(56,189,248,0.3),
+        rgba(168,85,247,0.3)
+      );
+      box-shadow:
+        0 0 12px rgba(56,189,248,0.4),
+        0 0 18px rgba(168,85,247,0.4);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(to right, #38bdf8, #a855f7);
+      color: #0b1120;
+      font-weight: 700;
+    }
+
+    .nav-icon {
+      margin-right: 12px;
+      font-size: 18px;
+    }
+
+    /* MAIN CONTENT */
+    .main {
+      margin-left: 260px;
+      padding: 40px;
+      width: calc(100% - 260px);
+      min-height: 100vh;
+      animation: fadeIn 1s ease;
+    }
+
+    /* TITLES */
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    /* COMMON CARD */
+    .card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 20px;
+      margin-bottom: 40px;
+      box-shadow:
+        10px 0 25px rgba(56,189,248,0.25),
+        18px 0 40px rgba(168,85,247,0.35);
+      animation: fadeUp 0.8s ease;
+    }
+
+    /* TABLE */
+    .table-container {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow:
+        10px 0 25px rgba(56,189,248,0.2),
+        18px 0 40px rgba(168,85,247,0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    th {
+      color: #38bdf8;
+      font-size: 14px;
+    }
+
+    td {
+      color: #334155;
+      font-size: 14px;
+    }
+
+    tr:hover td {
+      background: linear-gradient(
+        to right,
+        rgba(56,189,248,0.15),
+        rgba(168,85,247,0.15)
+      );
+      color: #0f172a;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="brand-title">Anomaly</div>
+
+    <a href="{% url 'dashboard' %}"
+       class="nav-link {% block nav_dashboard %}{% endblock %}">
+      <span class="nav-icon">📊</span>Dashboard
+    </a>
+
+    <a href="{% url 'expenses' %}"
+       class="nav-link {% block nav_expenses %}{% endblock %}">
+      <span class="nav-icon">📝</span>Expense Tracker
+    </a>
+
+    <a href="{% url 'logout' %}"
+       class="nav-link {% block logout %}{% endblock %}">
+      <span class="nav-icon">🏠</span>LOGOUT
+    </a>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
